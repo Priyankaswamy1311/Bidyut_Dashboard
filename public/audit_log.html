@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Log</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background-color: #141414;
+            min-height: 100vh;
+            color: #e0e0e0;
+            padding: 30px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 24px;
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #e0e0e0;
+            margin-bottom: 6px;
+        }
+        .header p {
+            font-size: 13px;
+            color: #888;
+        }
+
+        /* Table Container */
+        .table-container {
+            background-color: #1e1e1e;
+            border-radius: 12px;
+            border: 1px solid #2a2a2a;
+            overflow: hidden;
+        }
+
+        /* Table */
+        .audit-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .audit-table thead {
+            background-color: #1e1e1e;
+        }
+        .audit-table th {
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 500;
+            color: #888;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        .audit-table td {
+            padding: 12px 20px;
+            font-size: 13px;
+            color: #ccc;
+            border-bottom: 1px solid #252525;
+        }
+        .audit-table tbody tr:hover {
+            background-color: #252525;
+        }
+        .audit-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* User Name */
+        .user-name {
+            font-weight: 600;
+            color: #e0e0e0;
+            font-size: 13px;
+        }
+
+        /* Role Badge */
+        .role-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+            background-color: #1e3a5f;
+            color: #6bb3ff;
+        }
+
+        /* Result Badge */
+        .result-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            background-color: #1a3a1a;
+            color: #4ade80;
+        }
+
+        /* Time */
+        .time-cell {
+            color: #666;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+
+        /* Robot */
+        .robot-cell {
+            color: #555;
+        }
+
+        /* Action */
+        .action-cell {
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Audit Log</h1>
+            <p>Every user action recorded · RBAC enforced · Immutable log</p>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+            <table class="audit-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>User</th>
+                        <th>Role</th>
+                        <th>Action</th>
+                        <th>Robot</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="time-cell">15:19:55</td>
+                        <td class="user-name">BIDYUT</td>
+                        <td><span class="role-badge">Administrator</span></td>
+                        <td class="action-cell">Page Navigate</td>
+                        <td class="robot-cell">—</td>
+                        <td><span class="result-badge">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">15:19:54</td>
+                        <td class="user-name">BIDYUT</td>
+                        <td><span class="role-badge">Administrator</span></td>
+                        <td class="action-cell">Page Navigate</td>
+                        <td class="robot-cell">—</td>
+                        <td><span class="result-badge">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">15:19:43</td>
+                        <td class="user-name">BIDYUT</td>
+                        <td><span class="role-badge">Administrator</span></td>
+                        <td class="action-cell">Page Navigate</td>
+                        <td class="robot-cell">—</td>
+                        <td><span class="result-badge">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">15:19:38</td>
+                        <td class="user-name">BIDYUT</td>
+                        <td><span class="role-badge">Administrator</span></td>
+                        <td class="action-cell">Page Navigate</td>
+                        <td class="robot-cell">—</td>
+                        <td><span class="result-badge">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">15:19:36</td>
+                        <td class="user-name">BIDYUT</td>
+                        <td><span class="role-badge">Administrator</span></td>
+                        <td class="action-cell">Page Navigate</td>
+                        <td class="robot-cell">—</td>
+                        <td><span class="result-badge">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">15:19:35</td>
+                        <td class="user-name">BIDYUT</td>
+                        <td><span class="role-badge">Administrator</span></td>
+                        <td class="action-cell">Page Navigate</td>
+                        <td class="robot-cell">—</td>
+                        <td><span class="result-badge">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">15:19:34</td>
+                        <td class="user-name">BIDYUT</td>
+                        <td><span class="role-badge">Administrator</span></td>
+                        <td class="action-cell">Page Navigate</td>
+                        <td class="robot-cell">—</td>
+                        <td><span class="result-badge">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">15:19:33</td>
+                        <td class="user-name">BIDYUT</td>
+                        <td><span class="role-badge">Administrator</span></td>
+                        <td class="action-cell">Page Navigate</td>
+                        <td class="robot-cell">—</td>
+                        <td><span class="result-badge">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">15:19:33</td>
+                        <td class="user-name">BIDYUT</td>
+                        <td><span class="role-badge">Administrator</span></td>
+                        <td class="action-cell">Page Navigate</td>
+                        <td class="robot-cell">—</td>
+                        <td><span class="result-badge">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">15:19:31</td>
+                        <td class="user-name">BIDYUT</td>
+                        <td><span class="role-badge">Administrator</span></td>
+                        <td class="action-cell">Page Navigate</td>
+                        <td class="robot-cell">—</td>
+                        <td><span class="result-badge">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">15:19:29</td>
+                        <td class="user-name">BIDYUT</td>
+                        <td><span class="role-badge">Administrator</span></td>
+                        <td class="action-cell">Page Navigate</td>
+                        <td class="robot-cell">—</td>
+                        <td><span class="result-badge">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">15:19:29</td>
+                        <td class="user-name">BIDYUT</td>
+                        <td><span class="role-badge">Administrator</span></td>
+                        <td class="action-cell">Page Navigate</td>
+                        <td class="robot-cell">—</td>
+                        <td><span class="result-badge">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">15:19:28</td>
+                        <td class="user-name">BIDYUT</td>
+                        <td><span class="role-badge">Administrator</span></td>
+                        <td class="action-cell">Page Navigate</td>
+                        <td class="robot-cell">—</td>
+                        <td><span class="result-badge">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">15:19:27</td>
+                        <td class="user-name">BIDYUT</td>
+                        <td><span class="role-badge">Administrator</span></td>
+                        <td class="action-cell">Page Navigate</td>
+                        <td class="robot-cell">—</td>
+                        <td><span class="result-badge">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">15:19:26</td>
+                        <td class="user-name">BIDYUT</td>
+                        <td><span class="role-badge">Administrator</span></td>
+                        <td class="action-cell">Page Navigate</td>
+                        <td class="robot-cell">—</td>
+                        <td><span class="result-badge">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">15:18:57</td>
+                        <td class="user-name">BIDYUT</td>
+                        <td><span class="role-badge">Administrator</span></td>
+                        <td class="action-cell">Page Navigate</td>
+                        <td class="robot-cell">—</td>
+                        <td><span class="result-badge">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">15:18:56</td>
+                        <td class="user-name">BIDYUT</td>
+                        <td><span class="role-badge">Administrator</span></td>
+                        <td class="action-cell">Page Navigate</td>
+                        <td class="robot-cell">—</td>
+                        <td><span class="result-badge">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">15:18:53</td>
+                        <td class="user-name">BIDYUT</td>
+                        <td><span class="role-badge">Administrator</span></td>
+                        <td class="action-cell">Page Navigate</td>
+                        <td class="robot-cell">—</td>
+                        <td><span class="result-badge">OK</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
