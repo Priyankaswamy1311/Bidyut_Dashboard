@@ -20,9 +20,11 @@ export default function SignUpPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [role, setRole] = useState<'admin' | 'operator'>('operator');
   const [rememberMe, setRememberMe] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isPasswordFocused, setIsPasswordFocused] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
   const videoRef = useRef<HTMLVideoElement>(null);
   const navigate = useNavigate();
 
@@ -71,6 +73,7 @@ export default function SignUpPage() {
       return;
     }
     setIsLoading(true);
+    setErrorMessage('');
     
     try {
       const { data, error } = await supabase.auth.signUp({
@@ -80,18 +83,29 @@ export default function SignUpPage() {
           data: {
             first_name: firstName,
             last_name: lastName,
+            role: role
           }
         }
       });
 
       if (error) {
-        alert(error.message);
+        if (error.message.toLowerCase().includes('already registered')) {
+          setErrorMessage('This email has been already registered.');
+        } else {
+          setErrorMessage(error.message);
+        }
+      } else if (data?.user?.identities && data.user.identities.length === 0) {
+        setErrorMessage('This email has been already registered.');
       } else {
         alert("Sign up successful! Please check your inbox to confirm your mail.");
         navigate("/");
       }
     } catch (err: any) {
-      alert(err.message || "An error occurred during sign up");
+      if (err.message?.toLowerCase().includes('already registered')) {
+        setErrorMessage('This email has been already registered.');
+      } else {
+        setErrorMessage(err.message || "An error occurred during sign up");
+      }
     } finally {
       setIsLoading(false);
     }
@@ -145,6 +159,32 @@ export default function SignUpPage() {
               </div>
             </div>
 
+            {/* Role Selection */}
+            <div className="flex gap-4">
+              <button
+                type="button"
+                onClick={() => setRole('admin')}
+                className={`flex-1 h-11 flex items-center justify-center gap-2 rounded-lg border text-sm font-medium transition-all ${
+                  role === 'admin'
+                    ? 'border-[#1a1a1a] bg-[#1a1a1a] text-white'
+                    : 'border-[#e5e5e5] bg-white text-[#666] hover:border-[#ccc]'
+                }`}
+              >
+                Admin
+              </button>
+              <button
+                type="button"
+                onClick={() => setRole('operator')}
+                className={`flex-1 h-11 flex items-center justify-center gap-2 rounded-lg border text-sm font-medium transition-all ${
+                  role === 'operator'
+                    ? 'border-[#1a1a1a] bg-[#1a1a1a] text-white'
+                    : 'border-[#e5e5e5] bg-white text-[#666] hover:border-[#ccc]'
+                }`}
+              >
+                Operator
+              </button>
+            </div>
+
             {/* Email Field */}
             <div>
               <label className="block text-xs font-medium text-[#1a1a1a] mb-1.5">Gmail</label>
@@ -153,12 +193,15 @@ export default function SignUpPage() {
                 <input
                   type="email"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => { setEmail(e.target.value); setErrorMessage(''); }}
                   placeholder="Johndoe@gmail.com"
-                  className="w-full h-11 pl-10 pr-4 bg-white rounded-lg border border-[#e5e5e5] text-sm text-[#1a1a1a] placeholder:text-[#aaa] focus:outline-none focus:border-[#1a1a1a] focus:ring-1 focus:ring-[#1a1a1a] transition-all"
+                  className={`w-full h-11 pl-10 pr-4 bg-white rounded-lg border ${errorMessage ? 'border-red-500' : 'border-[#e5e5e5]'} text-sm text-[#1a1a1a] placeholder:text-[#aaa] focus:outline-none focus:border-[#1a1a1a] focus:ring-1 focus:ring-[#1a1a1a] transition-all`}
                   required
                 />
               </div>
+              {errorMessage && (
+                <p className="text-red-500 text-xs mt-1.5 font-medium">{errorMessage}</p>
+              )}
             </div>
 
             {/* Password Field */}

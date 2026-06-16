@@ -26,7 +26,7 @@ export default function SignInPage() {
       const { error } = await supabase.auth.signInWithOAuth({
         provider,
         options: {
-          redirectTo: window.location.origin,
+          redirectTo: `${window.location.origin}/home`,
         }
       });
       if (error) {
@@ -62,11 +62,13 @@ export default function SignInPage() {
       });
 
       if (error) {
-        alert(error.message);
+        if (error.message === 'Invalid login credentials') {
+          alert('Invalid login credentials. If you just signed up, please make sure you confirmed your email via the link sent to your inbox!');
+        } else {
+          alert(error.message);
+        }
       } else {
-        alert("Sign in successful!");
-        // If there is a dashboard, we can navigate there. For now we stay or alert.
-        // navigate("/dashboard");
+        navigate('/home');
       }
     } catch (err: any) {
       alert(err.message || "An error occurred during sign in");
