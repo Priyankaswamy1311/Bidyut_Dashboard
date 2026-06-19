@@ -397,48 +397,48 @@ export default function MonitoringDashboard({ robotData }: MonitoringDashboardPr
             <div className="flex gap-6 flex-1 min-h-0 relative z-10">
               {/* D-Pad Left Side */}
               <div className="w-[55%] flex items-center justify-center">
-                <div className="grid grid-cols-5 gap-1.5 w-full max-w-[300px]">
+                <div className="grid grid-cols-5 gap-1.5 w-full max-w-[320px]">
                   {/* Row 1 */}
                   <div className="col-start-3">
-                    <button className="w-full aspect-[4/3] bg-white border border-gray-200 hover:bg-gray-50 shadow-sm hover:shadow-md rounded-lg flex flex-col items-center justify-center transition-all active:scale-95 group">
+                    <button className="w-full aspect-square bg-white border border-gray-200 hover:bg-gray-50 shadow-sm hover:shadow-md rounded-lg flex flex-col items-center justify-center transition-all active:scale-95 group">
                       <span className="text-[10px] font-bold text-gray-800 group-hover:text-black">Forward</span>
                       <span className="text-[8px] font-medium text-gray-500 group-hover:text-gray-700">W / Up</span>
                     </button>
                   </div>
                   {/* Row 2 */}
                   <div className="col-start-1 row-start-2">
-                    <button className="w-full aspect-[4/3] bg-white border border-gray-200 hover:bg-gray-50 shadow-sm hover:shadow-md rounded-lg flex flex-col items-center justify-center transition-all active:scale-95 group">
+                    <button className="w-full aspect-square bg-white border border-gray-200 hover:bg-gray-50 shadow-sm hover:shadow-md rounded-lg flex flex-col items-center justify-center transition-all active:scale-95 group">
                       <span className="text-[10px] font-bold text-gray-800 group-hover:text-black">Turn L</span>
                       <span className="text-[8px] font-medium text-gray-500 group-hover:text-gray-700">Q</span>
                     </button>
                   </div>
                   <div className="col-start-2 row-start-2">
-                    <button className="w-full aspect-[4/3] bg-white border border-gray-200 hover:bg-gray-50 shadow-sm hover:shadow-md rounded-lg flex flex-col items-center justify-center transition-all active:scale-95 group">
+                    <button className="w-full aspect-square bg-white border border-gray-200 hover:bg-gray-50 shadow-sm hover:shadow-md rounded-lg flex flex-col items-center justify-center transition-all active:scale-95 group">
                       <span className="text-[10px] font-bold text-gray-800 group-hover:text-black">Left</span>
                       <span className="text-[8px] font-medium text-gray-500 group-hover:text-gray-700">A</span>
                     </button>
                   </div>
                   <div className="col-start-3 row-start-2">
-                    <button className="w-full aspect-[4/3] bg-red-100 border border-red-200 hover:bg-red-200 shadow-sm hover:shadow-md rounded-lg flex flex-col items-center justify-center transition-all active:scale-95 group">
+                    <button className="w-full aspect-square bg-red-100 border border-red-200 hover:bg-red-200 shadow-sm hover:shadow-md rounded-lg flex flex-col items-center justify-center transition-all active:scale-95 group">
                       <span className="text-[10px] font-bold text-red-700 group-hover:text-red-800">STOP</span>
                       <span className="text-[8px] font-medium text-red-500 group-hover:text-red-700">Space</span>
                     </button>
                   </div>
                   <div className="col-start-4 row-start-2">
-                    <button className="w-full aspect-[4/3] bg-white border border-gray-200 hover:bg-gray-50 shadow-sm hover:shadow-md rounded-lg flex flex-col items-center justify-center transition-all active:scale-95 group">
+                    <button className="w-full aspect-square bg-white border border-gray-200 hover:bg-gray-50 shadow-sm hover:shadow-md rounded-lg flex flex-col items-center justify-center transition-all active:scale-95 group">
                       <span className="text-[10px] font-bold text-gray-800 group-hover:text-black">Right</span>
                       <span className="text-[8px] font-medium text-gray-500 group-hover:text-gray-700">D</span>
                     </button>
                   </div>
                   <div className="col-start-5 row-start-2">
-                    <button className="w-full aspect-[4/3] bg-white border border-gray-200 hover:bg-gray-50 shadow-sm hover:shadow-md rounded-lg flex flex-col items-center justify-center transition-all active:scale-95 group">
+                    <button className="w-full aspect-square bg-white border border-gray-200 hover:bg-gray-50 shadow-sm hover:shadow-md rounded-lg flex flex-col items-center justify-center transition-all active:scale-95 group">
                       <span className="text-[10px] font-bold text-gray-800 group-hover:text-black">Turn R</span>
                       <span className="text-[8px] font-medium text-gray-500 group-hover:text-gray-700">E</span>
                     </button>
                   </div>
                   {/* Row 3 */}
                   <div className="col-start-3 row-start-3">
-                    <button className="w-full aspect-[4/3] bg-white border border-gray-200 hover:bg-gray-50 shadow-sm hover:shadow-md rounded-lg flex flex-col items-center justify-center transition-all active:scale-95 group">
+                    <button className="w-full aspect-square bg-white border border-gray-200 hover:bg-gray-50 shadow-sm hover:shadow-md rounded-lg flex flex-col items-center justify-center transition-all active:scale-95 group">
                       <span className="text-[10px] font-bold text-gray-800 group-hover:text-black">Back</span>
                       <span className="text-[8px] font-medium text-gray-500 group-hover:text-gray-700">S / Down</span>
                     </button>
@@ -500,16 +500,16 @@ export default function MonitoringDashboard({ robotData }: MonitoringDashboardPr
             </div>
           </div>
 
-          {/* Basic Go2 Gestures */}
+          {/* Basic Gestures */}
           <div className="w-[40%] bg-gradient-to-br from-[#E5E7EB] to-[#9CA3AF] rounded-2xl p-4 flex flex-col min-h-0 relative overflow-hidden shadow-sm card-hover">
-            <h2 className="text-sm font-semibold text-gray-900 mb-3 relative z-10">Basic Go2 Gestures</h2>
+            <h2 className="text-sm font-semibold text-gray-900 mb-3 relative z-10">Basic {robotData.name.includes('G1') ? 'G1' : 'Go2'} Gestures</h2>
             
-            <div className="flex-1 grid grid-cols-3 gap-2 relative z-10 content-center">
+            <div className="flex-1 grid grid-cols-3 gap-3 relative z-10 content-center">
               {[
-                'Standup', 'Standdown', 'Damping',
-                'remain', 'Recovery', 'balance'
+                'Stand Up', 'Stand Down', 'Damping',
+                'Remain', 'Recovery', 'Balance'
               ].map(action => (
-                <button key={action} className="bg-white border border-gray-200 hover:bg-gray-50 shadow-sm hover:shadow-md rounded-lg flex items-center justify-center text-[11px] font-bold text-gray-800 transition-all active:scale-95 h-full min-h-[40px]">
+                <button key={action} className="bg-white border border-gray-200 hover:bg-gray-50 shadow-sm hover:shadow-md rounded-lg flex items-center justify-center text-xs font-bold text-gray-800 transition-all active:scale-95 h-11 w-full">
                   {action}
                 </button>
               ))}

@@ -1,8 +1,67 @@
-import React, { useState } from 'react';
-import { Plus, ArrowUp, Image as ImageIcon, Edit3, Search, Activity } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Plus, ArrowUp, Image as ImageIcon, Edit3, Search, Activity, Mic, MicOff } from 'lucide-react';
 
 export default function AIFeatures() {
   const [query, setQuery] = useState('');
+  const [isListening, setIsListening] = useState(false);
+  const recognitionRef = useRef<any>(null);
+  const originalQueryRef = useRef('');
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const SpeechRecognition = window.SpeechRecognition || (window as any).webkitSpeechRecognition;
+      if (SpeechRecognition) {
+        const recognition = new SpeechRecognition();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        
+        recognition.onresult = (event: any) => {
+          let transcript = '';
+          for (let i = 0; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript;
+          }
+          
+          const newQuery = originalQueryRef.current 
+            ? originalQueryRef.current + ' ' + transcript 
+            : transcript;
+            
+          setQuery(newQuery);
+        };
+
+        recognition.onerror = (event: any) => {
+          console.error("Speech recognition error", event.error);
+          setIsListening(false);
+        };
+
+        recognition.onend = () => {
+          setIsListening(false);
+        };
+
+        recognitionRef.current = recognition;
+      }
+    }
+    
+    return () => {
+      if (recognitionRef.current) {
+        recognitionRef.current.stop();
+      }
+    };
+  }, []);
+
+  const toggleListening = () => {
+    if (isListening) {
+      recognitionRef.current?.stop();
+      setIsListening(false);
+    } else {
+      if (recognitionRef.current) {
+        originalQueryRef.current = query;
+        recognitionRef.current.start();
+        setIsListening(true);
+      } else {
+        alert("Speech recognition is not supported in this browser.");
+      }
+    }
+  };
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-center p-6 bg-white font-sans animate-fade-in-up">
@@ -23,6 +82,17 @@ export default function AIFeatures() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
+            <button 
+              onClick={toggleListening}
+              className={`flex-shrink-0 w-8 h-8 mr-1 rounded-full flex items-center justify-center transition-all ${
+                isListening 
+                  ? 'bg-red-50 text-red-500 hover:bg-red-100 animate-pulse' 
+                  : 'text-gray-600 hover:bg-gray-200'
+              }`}
+              title={isListening ? "Stop listening" : "Voice Mode"}
+            >
+              {isListening ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
+            </button>
             <button 
               className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
                 query.trim() ? 'bg-black text-white hover:opacity-80' : 'bg-[#e5e5e5] text-gray-400'

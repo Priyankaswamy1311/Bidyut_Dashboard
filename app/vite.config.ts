@@ -9,6 +9,12 @@ export default defineConfig({
   plugins: [inspectAttr(), react()],
   server: {
     port: 3000,
+    proxy: {
+      '/offer': {
+        target: 'http://192.168.1.39:8081',
+        changeOrigin: true,
+      }
+    }
   },
   resolve: {
     alias: {

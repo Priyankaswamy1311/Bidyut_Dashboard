@@ -17,7 +17,7 @@ export default function RobotHome() {
         <img
           src="/bidyut-logo.png"
           alt="Bidyut"
-          className="h-8 w-auto object-contain -ml-8 md:-ml-10 scale-[2] md:scale-[2.5] origin-left"
+          className="h-14 w-auto object-contain -ml-4 md:-ml-6 scale-[2.5] md:scale-[3] origin-left"
         />
         <button
           onClick={handleSignOut}
@@ -31,10 +31,10 @@ export default function RobotHome() {
       {/* Main Content */}
       <main className="flex-1 flex flex-col items-center justify-center px-4">
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h1 className="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-700 to-gray-500 mb-4 tracking-tight">
             Robot Monitoring
           </h1>
-          <p className="text-lg text-gray-500 max-w-md mx-auto">
+          <p className="text-lg text-gray-500 font-medium max-w-md mx-auto tracking-wide">
             Select a robot to view its real-time monitoring dashboard
           </p>
         </div>
@@ -53,14 +53,13 @@ export default function RobotHome() {
                 className="max-h-full max-w-[80%] object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
               />
             </div>
-            <div className="flex items-center gap-2 mb-2">
-              <Bot className="w-5 h-5 text-blue-600" />
-              <h2 className="text-2xl font-bold text-gray-900">G1 - Unitree</h2>
+            <div className="flex items-center justify-center mb-2">
+              <h2 className="text-2xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-gray-600">G1 - Unitree</h2>
             </div>
             <p className="text-sm text-gray-500 mb-4">
               Humanoid Robot · 12 Plugins · CMI 94
             </p>
-            <div className="flex items-center gap-2 text-blue-600 font-medium text-sm group-hover:gap-3 transition-all">
+            <div className="flex items-center gap-2 text-gray-800 font-medium text-sm group-hover:gap-3 transition-all">
               <span>View Dashboard</span>
               <ArrowRight className="w-4 h-4" />
             </div>
@@ -78,14 +77,13 @@ export default function RobotHome() {
                 className="max-h-full max-w-[90%] object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
               />
             </div>
-            <div className="flex items-center gap-2 mb-2">
-              <Dog className="w-5 h-5 text-blue-600" />
-              <h2 className="text-2xl font-bold text-gray-900">GO2 - Unitree</h2>
+            <div className="flex items-center justify-center mb-2">
+              <h2 className="text-2xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-gray-600">GO2 - Unitree</h2>
             </div>
             <p className="text-sm text-gray-500 mb-4">
               Quadruped Robot · 8 Plugins · CMI 91
             </p>
-            <div className="flex items-center gap-2 text-blue-600 font-medium text-sm group-hover:gap-3 transition-all">
+            <div className="flex items-center gap-2 text-gray-800 font-medium text-sm group-hover:gap-3 transition-all">
               <span>View Dashboard</span>
               <ArrowRight className="w-4 h-4" />
             </div>

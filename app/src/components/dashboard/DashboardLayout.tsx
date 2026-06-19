@@ -207,7 +207,7 @@ export default function DashboardLayout({ robotData }: DashboardLayoutProps) {
             <img
               src="/bidyut-logo.png"
               alt="Bidyut"
-              className="h-12 w-auto object-contain scale-[2.5] md:scale-[2.8] origin-left"
+              className="h-14 w-auto object-contain scale-[3] md:scale-[3.5] origin-left"
             />
           </div>
           <div className="flex items-center gap-3">
